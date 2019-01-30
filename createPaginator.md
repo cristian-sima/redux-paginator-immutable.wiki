@@ -92,31 +92,78 @@ type PaginatorReturns = {
 
 ```
 
-## Example 
+## Example for static api and items without data
+
+the `entities.js` file
+```jsx
+
+// @flow
+
+import type { Action } from "Settings/types";
+
+import * as Immutable from "immutable";
+
+const
+  setAccount = (state : any, { payload : { Account } }) => (
+    state.setIn([String(Account.get("ID"))], Account)
+  ),
+  toggleAccountState = (state : any, { payload: { id } }) => (
+    state.updateIn([id],
+      (account) => account.set("IsActive", !account.get("IsActive")))
+  );
+
+const reducer = (state : any = Immutable.Map(), action : Action) => {
+  switch (action.type) {
+    case "MODIFY_ACCOUNT":
+    case "REVOKE_DELETE_ACCOUNT":
+    case "DELETE_ACCOUNT":
+      return setAccount(state, action);
+
+    case "TOGGLE_ACCOUNT_STATE":
+      return toggleAccountState(state, action);
+
+    default:
+      return accountsPaginator.itemsReducer(state, action);
+  }
+};
+
+export default reducer;
+
+```
+
+the `pagination.js` file 
+
+```jsx 
+// @flow
+
+import type { Action } from "Settings/types";
+
+import * as Immutable from "immutable";
+
+const customPages = (state : any = Immutable.Map(), action : Action) => {
+  switch (action.type) {
+    case "MODIFY_ACCOUNT":
+      return state.clear();
+
+    default:
+      return accountsPaginator.pagesReducer(state, action);
+  }
+};
+
+
+export default customPages;
+```
 
 ```jsx
 import { createPaginator, manageEntity, manipulateItems } from "redux-paginator-immutable";
 
-import { normalizrAccountJournal } from "./request";
+import { normalizrAccount } from "./request";
 
-export const journalsPaginator = createPaginator("/api/settings/account-journals", {
-  key             : "accountJournals",
-  resultsKey      : "AccountJournals",
-  manageEntity    : manageEntity(normalizrAccountJournal),
+export const accountsPaginator = createPaginator("/api/settings/accounts", {
+  key             : "accounts",
+  resultsKey      : "Accounts",
+  manageEntity    : manageEntity(normalizrAccount),
   manipulateItems : manipulateItems(),
 });
-```
 
-```jsx
-
-import { createItemReducer } from "redux-paginator-immutable";
-
-const selectors = createItemReducer(journalsPaginator);
-
-const paginators = [journalsPaginator];
-
-export {
-  selectors,
-  paginators,
-};
 ```
