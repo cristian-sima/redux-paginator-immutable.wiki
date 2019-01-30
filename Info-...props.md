@@ -14,4 +14,5 @@ type InfoPropTypes = {
   one="company"
   shown={paginator.items.size}
   total={paginator.total}
-/>```
+/>
+```
