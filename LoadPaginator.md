@@ -1,3 +1,6 @@
+The main component to use to show the paginator
+
+```jsx
 type Settings = {
   key: string;
   rowsPerLoad: number;
