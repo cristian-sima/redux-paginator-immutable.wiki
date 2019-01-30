@@ -106,3 +106,17 @@ export const journalsPaginator = createPaginator("/api/settings/account-journals
   manipulateItems : manipulateItems(),
 });
 ```
+
+```jsx
+
+import { createItemReducer } from "redux-paginator-immutable";
+
+const selectors = createItemReducer(journalsPaginator);
+
+const paginators = [journalsPaginator];
+
+export {
+  selectors,
+  paginators,
+};
+```
