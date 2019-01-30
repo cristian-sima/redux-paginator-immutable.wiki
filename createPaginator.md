@@ -63,7 +63,7 @@ type OnlyForEndpoint = (endpoint : string, reducer : any) =>
 (state? : any, action : { meta: { endpoint : string }}) => any;
 ```
 
-# Structure 
+## Structure 
 
 ```jsx
 const createPaginator : CreatePaginator = (endpointData : Endpoint, settings : PaginatorSettings) 
@@ -92,7 +92,7 @@ type PaginatorReturns = {
 
 ```
 
-# Example 
+## Example 
 
 ```jsx
 import { createPaginator, manageEntity, manipulateItems } from "redux-paginator-immutable";
