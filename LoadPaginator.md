@@ -41,14 +41,14 @@ type LoadPaginatorPropTypes = {
 
 ```jsx
 <LoadPaginator
-  changeFilter={this.handleChange}
+  customProp="bla bla bla"
   settings={journalsPaginator}
   token={token}>
   <List />
 </LoadPaginator>
 ```
 
-where `List` is:
+where the render method of `List` is:
 
 ```jsx
 <React.Fragment>
@@ -58,6 +58,7 @@ where `List` is:
     shown={items.size}
     total={total}
   />
+  <span>{this.props.customProp}</span>
   <div>
     <table>
       <thead>
@@ -69,7 +70,7 @@ where `List` is:
       </thead>
       <tbody>
         {
-          items.map((entitiy, index) => (
+          this.props.items.map((entitiy, index) => (
             <Row
               data={entitiy}
               index={index}
@@ -91,11 +92,9 @@ and `Row` is:
 type ServerJournalRowPropTypes = {
   index : number;
   data : any;
-  changeFilter: (filter : string) => (event : { target : { value : string } }) => void;
 };
 
 import React from "react";
-import moment from "moment";
 
 class ServerJournalRow extends React.Component<RowPropTypes> {
 
