@@ -1,3 +1,5 @@
+Shows information about the current pagination
+
 ```jsx
 type InfoPropTypes = {
   shown: number;
