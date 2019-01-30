@@ -76,10 +76,14 @@ type PaginatorReturns = {
   key: string;
   rowsPerLoad: number;
   
+  // utils
   manipulateItems: (items : any) => any;
+
+  // paginators
   pagesReducer: PagesReducer;
   itemsReducer: ItemsReducer;
 
+  // actions
   requestPage: (page : number, token : string) => Action;
   resetView: (token : string) => Action;
   changeView: ({ view : number; token : string; })  => Action;
