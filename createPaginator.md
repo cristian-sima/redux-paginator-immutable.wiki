@@ -79,7 +79,7 @@ type PaginatorReturns = {
   // utils
   manipulateItems: (items : any) => any;
 
-  // paginators
+  // reducers
   pagesReducer: PagesReducer;
   itemsReducer: ItemsReducer;
 
