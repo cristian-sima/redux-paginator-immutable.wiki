@@ -92,9 +92,25 @@ type PaginatorReturns = {
 
 ```
 
-## Example for static api and items without data
+## Example for static API and items without data
 
-the `entities.js` file
+We start with the file for paginator:
+```jsx
+// @flow
+
+import { createPaginator, manageEntity, manipulateItems } from "redux-paginator-immutable";
+
+import { normalizrAccount } from "./request";
+
+export const accountsPaginator = createPaginator("/api/settings/accounts", {
+  key             : "accounts",
+  resultsKey      : "Accounts",
+  manageEntity    : manageEntity(normalizrAccount),
+  manipulateItems : manipulateItems(),
+});
+```
+
+the `entities.js` file where we have the itemsReducer
 ```jsx
 
 // @flow
@@ -131,7 +147,7 @@ export default reducer;
 
 ```
 
-the `pagination.js` file 
+the `pagination.js` file with the page reducer
 
 ```jsx 
 // @flow
@@ -154,16 +170,28 @@ const customPages = (state : any = Immutable.Map(), action : Action) => {
 export default customPages;
 ```
 
+then we combine them:
+
 ```jsx
-import { createPaginator, manageEntity, manipulateItems } from "redux-paginator-immutable";
+// @flow
 
-import { normalizrAccount } from "./request";
+import entities from "./entities";
+import pagination from "./pagination";
 
-export const accountsPaginator = createPaginator("/api/settings/accounts", {
-  key             : "accounts",
-  resultsKey      : "Accounts",
-  manageEntity    : manageEntity(normalizrAccount),
-  manipulateItems : manipulateItems(),
-});
+import { createItemReducer } from "redux-paginator-immutable";
+
+const selectors = createItemReducer(accountsPaginator);
+
+const paginators = {
+  key          : accountsPaginator.key,
+  itemsReducer : entities,
+  pagesReducer : pagination,
+};
+
+export {
+  selectors,
+  paginators,
+};
+
 
 ```
