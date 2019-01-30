@@ -91,3 +91,18 @@ type PaginatorReturns = {
 }
 
 ```
+
+# Example 
+
+```jsx
+import { createPaginator, manageEntity, manipulateItems } from "redux-paginator-immutable";
+
+import { normalizrAccountJournal } from "./request";
+
+export const journalsPaginator = createPaginator("/api/settings/account-journals", {
+  key             : "accountJournals",
+  resultsKey      : "AccountJournals",
+  manageEntity    : manageEntity(normalizrAccountJournal),
+  manipulateItems : manipulateItems(),
+});
+```
