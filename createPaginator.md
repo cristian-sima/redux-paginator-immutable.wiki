@@ -195,3 +195,5 @@ export {
 
 
 ```
+
+In case you need to manipulate or load more data, use the `Data` functions
