@@ -6,7 +6,7 @@ type PaginatorSettings = {
   manageEntity: any;
   resultsKey: string;
 
-  // by default "{rowsPerLoad} from x25/utility/others"
+  // by default 25
   rowsPerLoad?: number;
 
   // by default "(items) => items"
